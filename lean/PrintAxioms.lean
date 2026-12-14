@@ -1,0 +1,16 @@
+-- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
+module
+
+public import SkolemSemiabelian
+public import RegistrySolution
+
+#print axioms SkolemMahlerLechTarget.skolem_mahler_lech_and_sharp_ring_splitting
+#print axioms SkolemSemiabelian.skolem_mahler_lech_rat
+#print axioms SkolemSemiabelian.skolem_mahler_lech_int
+#print axioms SkolemSemiabelian.thm_2b_sharpness_Z_prod_Fp_poly
+#print axioms SkolemSemiabelian.mixed_characteristic_ring_split_injection
+#print axioms SkolemSemiabelian.algebraic_specialization_totient_and_nilpotent_primary_embedding
+#print axioms SkolemSemiabelian.tensor_rationality_criterion
+#print axioms SkolemSemiabelian.padic_legendre_mahler_valuation_bound_impl
+#print axioms SkolemSemiabelian.multivariate_strassmann_full_rank_coset_vanishing_impl
+#print axioms SkolemSemiabelian.parallel_certificate_soundness_and_rank_drop_impl

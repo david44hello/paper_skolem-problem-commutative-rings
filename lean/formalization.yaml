@@ -1,0 +1,170 @@
+version: v0.4
+project:
+  name: Unconditional p-adic Skolem-Mahler-Lech theorem and sharp mixed-characteristic ring splitting
+  description: >-
+    The compared statement uses only Mathlib definitions, zero custom
+    definitions, zero custom interface structures, and zero custom axioms, and
+    its proof uses zero custom axioms and imports only Mathlib together with
+    SkolemSemiabelian.Skolem.SkolemMahlerLech and
+    SkolemSemiabelian.Skolem.RingReduction (backed by Defs.Core and
+    Lift.PadicMahlerLift, with zero conditional interfaces). Lean proves the
+    unconditional p-adic Skolem-Mahler-Lech theorem over Q and Z for linear
+    recurrences of arbitrary order d via zero-root stripping, invertible
+    companion matrix lifting to Z_[p], Mahler binomial expansion, and
+    univariate p-adic Strassmann finiteness; proves the exact sharpness of
+    Z-torsion-freeness in Z x F_p[X] (Theorem 2(b): gamma_n = (0, (1+X)^n - 1 - X^n)
+    satisfies an order-3 recurrence, has exact zero set {p^j}, contains no
+    infinite arithmetic progression, and is not semilinear); and proves the
+    mixed-characteristic ring splitting R -> (R/T) x (R/eR) with T inf Ie = 0,
+    exact zero-set intersection, and Cayley-Hamilton closure of linear
+    recurrences under arithmetic-progression subsampling over every commutative
+    ring (Theorem 2(c)). Effective computability of the semilinear witness,
+    arbitrary nonreduced finitely generated rings and algebraic targets in
+    Theorem 2(a), positive-characteristic p_i-normal decision algorithms in
+    Theorem 2(c), and Theorems 1, 3, and 4 remain outside the comparison.
+  authors: [Dave Goel]
+  license: Apache-2.0
+  responsible_maintainers: [Dave Goel]
+classification:
+  arxiv: [math.NT, math.AC]
+  msc2020: [11B37, 11S80, 13A15]
+sources:
+- title: The Skolem Problem Is Decidable in Every Finitely Generated Commutative Ring
+  authors: [Dave Goel]
+  id: 10.5281/zenodo.25179553
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25179553
+  relationship: formalizes
+  note: >-
+    Public v1.04 TeX (commit a73f6663f75424b1a00f5e1c7e45d1b258550050), lines
+    276-283 (Theorem 2), lines 602-627 (Proposition 5.1 p-adic Strassmann and
+    Legendre-Mahler engine), and lines 778-790 (proofs of Theorem 2(b) and the
+    ring-splitting and progression-closure steps of Theorem 2(c)).
+- title: "Über den Wertevorrat von Potenzreihen im Gebiet der p-adischen Zahlen"
+  authors: [Reinhold Straßmann]
+  id: 10.1515/crll.1928.159.13
+  type: paper
+  location: https://doi.org/10.1515/crll.1928.159.13
+  relationship: background
+  note: Classical univariate p-adic Strassmann finiteness theorem used inside the SML proof.
+- title: A note on recurring series
+  authors: [Christer Lech]
+  id: 10.1007/BF02590997
+  type: paper
+  location: https://doi.org/10.1007/BF02590997
+  relationship: independently-proves
+  note: >-
+    Parts 1 and 2 independently prove the classical Skolem-Mahler-Lech theorem
+    for arbitrary-order linear recurrences over Q and Z via p-adic Mahler
+    interpolation and Strassmann finiteness.
+- title: A Skolem–Mahler–Lech theorem in positive characteristic and finite automata
+  authors: [Harm Derksen]
+  id: 10.1007/s00222-006-0031-0
+  type: paper
+  location: https://doi.org/10.1007/s00222-006-0031-0
+  relationship: background
+  note: Characteristic-p counterexample (1+t)^n - 1 - t^n used in Theorem 2(b) over Z x F_p[t].
+- title: Integral points on subvarieties of semiabelian varieties, I
+  authors: [Paul Vojta]
+  id: 10.1007/s002220050092
+  type: paper
+  location: https://doi.org/10.1007/s002220050092
+  relationship: background
+  note: Background on Mordell-Lang and integral points on semiabelian varieties.
+prover:
+  name: Lean
+  version: v4.35.0
+dependencies:
+- name: mathlib
+  version: v4.35.0
+artifacts:
+  lean_root: .
+  lean_toolchain: lean-toolchain
+  lakefile: lakefile.toml
+  lake_manifest: lake-manifest.json
+  challenge_module: RegistryChallenge
+  solution_module: RegistrySolution
+  comparator_config: comparator.json
+  verification_script: scripts/check.sh
+  readme: README.md
+  reading_guide: WHAT_TO_READ.md
+  claim_map: CLAIM_MAP.tsv
+  axiom_probe: PrintAxioms.lean
+  frozen_manifest: FROZEN_STATEMENTS_SHA256SUMS
+  kernel_replay_script: scripts/kernel_replay.sh
+summary:
+  title: Unconditional p-adic Skolem-Mahler-Lech over Q and Z, sharp Z x F_p[X] counterexample, and mixed-characteristic ring splitting
+  abstract: >-
+    Lean proves the unconditional p-adic Skolem-Mahler-Lech theorem over Q and
+    Z for linear recurrences of arbitrary order d, the exact sharpness of
+    Z-torsion-freeness in Z x F_p[X] (Theorem 2(b)), and the mixed-characteristic
+    ring-splitting injection R -> (R/T) x (R/eR) together with Cayley-Hamilton
+    closure of linear recurrences under arithmetic-progression subsampling over
+    every commutative ring (Theorem 2(c)), using zero custom definitions and
+    zero custom axioms.
+status:
+  completeness: partial
+  scope: >-
+    SkolemMahlerLechTarget.skolem_mahler_lech_and_sharp_ring_splitting alone is
+    compared. Zero custom definitions, zero custom interface structures, and
+    zero custom axioms are used. RegistryChallenge imports only Mathlib and
+    contains one intentional comparison placeholder. RegistrySolution imports
+    Mathlib together with the unconditional modules
+    SkolemSemiabelian.Skolem.SkolemMahlerLech and
+    SkolemSemiabelian.Skolem.RingReduction (backed by Defs.Core and
+    Lift.PadicMahlerLift), with zero open proofs and zero custom axioms.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    tool_setup: >-
+      Under the author's direction Google Gemini authored, proved, and packaged
+      the standalone SkolemMahlerLechTarget formalization and its unconditional
+      SkolemSemiabelian proof modules. Separate Google Gemini and OpenAI Codex
+      sessions independently reviewed the statement, scope, and package and
+      verified the proofs. No human review is claimed.
+fidelity:
+  divergences: >-
+    Parts 1 and 2 establish existential semilinearity (unconditional p-adic
+    Skolem-Mahler-Lech) for arbitrary-order linear recurrences over Q and Z
+    via companion-matrix lifting to Z_[p], Mahler binomial interpolation, and
+    Strassmann finiteness (non-effective; effective computability of the
+    semilinear witness and arbitrary nonreduced finitely generated rings /
+    algebraic targets in Theorem 2(a) remain outside). Part 3 formalizes
+    Theorem 2(b) verbatim in Z x F_p[X]. Parts 4 and 5 formalize the
+    mixed-characteristic ring splitting R -> (R/T) x (R/eR) with exact
+    zero-set intersection and Cayley-Hamilton progression closure over every
+    commutative ring R (leaving the positive-characteristic p_i-normal decision
+    algorithm of Theorem 2(c), as well as Theorems 1, 3, and 4, outside).
+review:
+  status: agent-reviewed
+  reviewers:
+  - Google Gemini
+  - OpenAI Codex
+  notes: >-
+    Independent sessions checked all five coupled parts of
+    SkolemMahlerLechTarget.skolem_mahler_lech_and_sharp_ring_splitting across
+    edge cases (order 0, zero-root stripping, composite torsion exponent e,
+    arbitrary characteristic) and verified exact scope against public v1.04.
+alignment:
+  namespace: SkolemMahlerLechTarget
+  statements:
+  - source: >-
+      (1) Unconditional Skolem-Mahler-Lech over Q for every order d and linear
+      recurrence u : N -> Q. (2) Unconditional Skolem-Mahler-Lech over Z for
+      every order d and linear recurrence u : N -> Z. (3) Theorem 2(b)
+      sharpness in Z x F_p[X]: gamma_n = (0, (1+X)^n - 1 - X^n) satisfies an
+      order-3 recurrence, has exact zero set {p^j}, contains no infinite
+      arithmetic progression, and is not semilinear. (4) Theorem 2(c)
+      mixed-characteristic ring splitting: for any commutative ring R and
+      e >= 1 annihilating Z-torsion T, T inf Ideal.span {e} = 0,
+      R -> (R/T) x (R/eR) is injective, and zero sets split by exact
+      intersection. (5) Theorem 2(c) Cayley-Hamilton progression closure:
+      for any commutative ring R and linear recurrence u of order d, the
+      subsampled sequence k -> u(a + h*k) satisfies an order-d linear
+      recurrence over R.
+    lean: SkolemMahlerLechTarget.skolem_mahler_lech_and_sharp_ring_splitting
+    module: RegistryChallenge
+    status: proved

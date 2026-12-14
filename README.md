@@ -1,22 +1,15 @@
-# The Skolem Problem Is Decidable in Every Finitely Generated Commutative Ring
+# Unconditional $p$-adic Skolem–Mahler–Lech theorem and sharp mixed-characteristic ring splitting
 
-Author: Dave Goel (ORCID: [0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))
+The compared statement uses only Mathlib definitions, zero custom definitions, zero custom interface structures, and zero custom axioms, and its proof uses zero custom axioms and imports only Mathlib together with the unconditional `SkolemSemiabelian` proof modules. Lean proves the unconditional $p$-adic Skolem–Mahler–Lech theorem over `ℚ` and `ℤ` for linear recurrences of arbitrary order `d`, establishes the exact sharpness of `ℤ`-torsion-freeness in `ℤ × 𝔽_p[X]` (Theorem 2(b)), and proves the mixed-characteristic ring splitting `R ↪ (R/T) × (R/eR)` with exact zero-set intersection and Cayley–Hamilton progression closure over every commutative ring (Theorem 2(c)), formalizing the unconditional core of [Theorem 2 and Proposition 5.1](https://doi.org/10.5281/zenodo.25179553).
 
-## Paper (`v1.04`)
+| Component | Verified result |
+|---|---|
+| Unconditional $p$-adic Skolem–Mahler–Lech over `ℚ` & `ℤ` (Theorem 2(a) semilinearity for `ℚ`/`ℤ`, Proposition 5.1) | For every order `d : ℕ` and every linear recurrence `u : ℕ → ℚ` (and `u : ℕ → ℤ`), the zero set `{n : ℕ \| u n = 0}` is a finite union of singletons and arithmetic progressions `{a + h · k}`, proved via zero-root stripping, invertible companion-matrix lifting to `ℤ_[p]`, Mahler binomial interpolation (`‖p^j / j!‖_p ≤ p^(-⌊j/2⌋)`), and univariate $p$-adic Strassmann finiteness. |
+| Sharpness of `ℤ`-torsion-freeness (Theorem 2(b), lines 280, 778–780) | For every prime `p`, in the characteristic-zero finitely generated ring `ℤ × 𝔽_p[X]`, `γ_n = (0, (1 + X)^n - 1 - X^n)` satisfies an order-`3` linear recurrence, has exact zero set `{p^j : j ∈ ℕ}`, contains no infinite arithmetic progression, and is not semilinear. |
+| Mixed-characteristic ring splitting & progression closure (Theorem 2(c) core, lines 281, 783–790) | For every commutative ring `R` and `e ≥ 1` annihilating `ℤ`-torsion `T`, `T ⊓ Ideal.span {e} = ⊥`, `R ↪ (R/T) × (R/eR)` is injective with exact zero-set intersection, and every order-`d` linear recurrence over `R` is closed under arithmetic-progression subsampling `k ↦ u(a + h · k)`. |
 
-- **Standalone paper (`v1.04`, 33 pages, 3 figures, 1 summary table, first version December 13, 2026; this version December 14, 2026):**
-  - Proves that the Skolem Problem is algorithmically decidable in every finitely generated commutative unitary ring, unifying zero, positive, and mixed characteristic with arbitrary nilpotents and integer torsion.
-  - Establishes an unrestricted effective Mordell–Lang theorem for semiabelian varieties over every finitely generated field of characteristic zero, lifting from number fields to arbitrary transcendence degree without injective specializations via algebraic invariant-subvariety certificates and single-disk $p$-adic Mahler–Tate interpolation.
-  - Over every $\mathbb{Z}$-torsion-free finitely generated ring (retaining arbitrary nilpotents), computes exact semilinear zero sets of linear recurrences and algebraic-target linear orbits and proves $\mathbb{Z}$-torsion-freeness is sharp for semilinearity via $\mathbb{Z} \times \mathbb{F}_p[t]$.
-  - Over number fields, computes the sporadic-plus-translate decomposition of $S$-integral points on semiabelian varieties and all non-degenerate solutions to all-arity $S$-unit equations, and computes all simultaneous orbit intersections for arbitrary affine linear and semiabelian self-maps (deciding Ghioca–Nguyen's affine-ray question and resolving Conjecture 6.3, disproving and correcting its scalar height clause).
+[Statement](lean/RegistryChallenge.lean) · [Proof](lean/RegistrySolution.lean) · [Guide](lean/WHAT_TO_READ.md) · [How to verify](lean/README.md)
 
-  - **Preprints:** Zenodo Concept DOI [`https://doi.org/10.5281/zenodo.25179553`](https://doi.org/10.5281/zenodo.25179553) (`v1.04` record `10.5281/zenodo.25179554`); Hexagon [`https://hexagonmath.org/2612.01979`](https://hexagonmath.org/2612.01979) (`hexagon:2612.01979`).
+The sole comparison covers `SkolemMahlerLechTarget.skolem_mahler_lech_and_sharp_ring_splitting` (unconditional $p$-adic Skolem–Mahler–Lech over `ℚ` and `ℤ`, Theorem 2(b) verbatim, and the ring-splitting and Cayley–Hamilton progression-closure core of Theorem 2(c) in the [public `v1.04` TeX](https://github.com/david44hello/paper_skolem-problem-commutative-rings/blob/a73f6663f75424b1a00f5e1c7e45d1b258550050/tex/goel_skolem_semiabelian_ml_v1.04.tex), lines 276–283, 602–627, and 778–790). Effective computability of the semilinear witness, arbitrary nonreduced finitely generated rings and algebraic targets in Theorem 2(a), positive-characteristic $p_i$-normal decision algorithms in Theorem 2(c), and Theorems 1, 3, and 4 remain outside it. The [claim map](lean/CLAIM_MAP.tsv) indexes the compared theorem together with its 9 unconditional component and supporting declarations in `SkolemSemiabelian`.
 
-## What is in this repository
-
-- `paper/Goel_skolem_commutative_rings.pdf` — frozen PDF of `v1.04` (MD5 `26e7d44a7c11b416dcf03b0dd3224ace`, SHA-256 `c5fa50a6a568da65867f6f23e206bb91313baa64b8041de742f6823ca95ba418`).
-- `tex/goel_skolem_semiabelian_ml_v1.04.tex` — standalone public LaTeX source (MD5 `c8f4c742813867ce479e119965540bb5`, compiles cleanly with `pdflatex` with all figures inlined).
-
-## Rights
-
-All rights reserved.
+Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
