@@ -1,0 +1,159 @@
+version: v0.4
+project:
+  name: Quantitative p-adic Strassmann theorem and multivariate full-rank coset classification
+  description: >-
+    Lean proves PadicStrassmann.multivariate_strassmann_coset_classification,
+    proving and sharpening the Z_[p]-coefficient p-adic analytic vanishing
+    engine of Proposition 5.1 of The Skolem Problem Is Decidable in Every
+    Finitely Generated Commutative Ring (the paper works over the ring of
+    integers O of an unramified completion; extending coefficients from Z_[p]
+    to O remains outside this comparison). For every prime p, it establishes
+    the quantitative univariate Strassmann theorem over Z_[p]: every nonzero
+    restricted power series a : N -> Z_[p] (a k -> 0) admits a unique
+    Weierstrass degree N and Gauss norm R > 0, has finite zero set with
+    Set.ncard <= N, and for every N : N this bound is attained exactly at
+    R = 1. For every prime p, dimension r : N, base point w0 : Fin r -> Z, and
+    subgroup Lambda <= Z^r, it proves the three-way vanishing equivalence on
+    every full-rank coset w0 + Lambda (all coefficients zero iff zero on
+    Z_[p]^r iff zero on w0 + Lambda) and proves the exact necessary-and-sufficient
+    characterization that IsFullRank Lambda holds iff every restricted series
+    over Z_[p] vanishing on w0 + Lambda is identically zero. For every odd
+    prime p > 2, r : N, and multi-index j : Fin r -> N, it proves the
+    Legendre-Mahler valuation estimate (p - 1) v_p(j_i!) <= j_i and
+    |j| / 2 <= |j| (1 - 1 / (p - 1)) <= |j| - sum_i v_p(j_i!) in Q, the
+    numerical estimate used with c_j in p^|j| O in the paper's convergence
+    argument. Extending coefficients from Z_[p] to O, scheme-theoretic
+    semiabelian varieties, formal group laws and Mahler interpolation, the
+    effective truncated Vojta inequality, constructive resolution of
+    singularities, positive-characteristic Skolem algorithms, Turing-machine
+    decidability encodings, Theorems 1-4, and 21 supporting library
+    declarations remain outside the comparison.
+  authors: [Dave Goel]
+  license: Apache-2.0
+  responsible_maintainers: [Dave Goel]
+classification:
+  arxiv: [math.NT, math.AC, math.AG]
+  msc2020: [11S80, 12J25, 11B37]
+sources:
+- title: The Skolem Problem Is Decidable in Every Finitely Generated Commutative Ring
+  authors: [Dave Goel]
+  id: 10.5281/zenodo.25179553
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25179553
+  relationship: formalizes
+  note: >-
+    Public v1.04 TeX, lines 602-627 (Section 5.2, Proposition 5.1). Restricts
+    coefficients to Z_[p] (leaving extension to unramified completion integers
+    O external), strengthens one-variable Strassmann to unique Weierstrass
+    degree N, sharp root bound Set.ncard <= N, and exact attainment for all N,
+    strengthens multivariate full-rank coset vanishing to an exact
+    necessary-and-sufficient classification of IsFullRank Lambda, and proves
+    the odd-prime Legendre-Mahler valuation estimate used with c_j in p^|j| O
+    in the paper's convergence argument.
+- title: "Über den Wertevorrat von Potenzreihen im Gebiet der p-adischen Zahlen"
+  authors: [Reinhold Straßmann]
+  id: 10.1515/crll.1928.159.13
+  type: paper
+  location: https://doi.org/10.1515/crll.1928.159.13
+  relationship: independently-proves
+  note: >-
+    Part 1 independently proves the classical univariate root-count bound
+    Set.ncard <= N over Z_[p] (restricted to Z_[p] coefficients; the
+    multivariate full-rank coset classification and odd-prime Legendre-Mahler
+    estimate extend Proposition 5.1 separately).
+- title: A note on recurring series
+  authors: [Christer Lech]
+  id: 10.1007/BF02590997
+  type: paper
+  location: https://doi.org/10.1007/BF02590997
+  relationship: background
+  note: Classical Skolem-Mahler-Lech theorem on zero sets of linear recurrence sequences.
+- title: Integral points on subvarieties of semiabelian varieties, I
+  authors: [Paul Vojta]
+  id: 10.1007/s002220050092
+  type: paper
+  location: https://doi.org/10.1007/s002220050092
+  relationship: background
+  note: Background on Mordell-Lang and integral points on subvarieties of semiabelian varieties.
+related_formalizations:
+- id: lean/SkolemSemiabelian/Lift/PadicMahlerLift.lean
+  relationship: extends
+  note: >-
+    Strengthens SkolemSemiabelian.multivariate_strassmann_full_rank_coset_vanishing
+    and SkolemSemiabelian.padic_legendre_mahler_valuation_bound by proving
+    uniqueness of Weierstrass degree and Gauss norm, the quantitative root
+    bound Set.ncard <= N, exact attainment = N for every N : N, and the exact
+    converse characterizing IsFullRank Lambda over Z_[p].
+status:
+  completeness: partial
+  scope: >-
+    PadicStrassmann.multivariate_strassmann_coset_classification alone is
+    compared. Coefficients are restricted to Z_[p] (not an unramified
+    completion ring O). No custom axioms or interface records are used.
+    RegistrySolution imports only Mathlib. RegistryChallenge contains one
+    intentional comparison placeholder. The solution and supporting library
+    have no open proofs or custom axioms. The 21 declarations of
+    SkolemSemiabelian (13 unconditional supporting engines, 2 abstract
+    non-vacuity consistency witnesses, and 6 abstract conditional headline
+    derivations) are separate and outside the comparison.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    tool_setup: >-
+      Under the author's direction Google Gemini developed the supporting
+      SkolemSemiabelian library and authored, proved, and packaged the
+      standalone PadicStrassmann theorem. Separate Google Gemini and OpenAI
+      Codex sessions independently reviewed the statement, scope, and package
+      and verified the proofs. No human review is claimed.
+fidelity:
+  divergences: >-
+    The compared theorem restricts coefficients to Z_[p] rather than the ring of
+    integers O of an unramified completion L_v (the extension from Z_[p] to O
+    remains outside the comparison). Within Z_[p], it strengthens the
+    univariate Strassmann finiteness step of Proposition 5.1 to unique
+    Weierstrass degree N and Gauss norm R > 0, sharp root-count bound
+    Set.ncard <= N, and exact attainment for all N : N; strengthens
+    multivariate full-rank coset vanishing to an exact necessary-and-sufficient
+    characterization of IsFullRank Lambda; and proves the numerical
+    Legendre-Mahler valuation estimate used with c_j in p^|j| O in the paper's
+    convergence argument. Scheme-theoretic semiabelian varieties, formal group
+    laws and Mahler-series interpolation on integral models, the effective
+    truncated Vojta inequality, constructive resolution of singularities,
+    positive-characteristic Skolem algorithms, Turing-machine decidability
+    encodings, Theorems 1-4, and the 21 supporting SkolemSemiabelian
+    declarations remain outside the comparison.
+review:
+  status: agent-reviewed
+  reviewers:
+  - Google Gemini
+  - OpenAI Codex
+  notes: >-
+    Independent sessions checked all three parts of
+    PadicStrassmann.multivariate_strassmann_coset_classification across edge
+    cases (p = 2, N = 0, r = 0, p dividing d, deficient rank) and verified
+    scope boundaries against public v1.04 Proposition 5.1.
+alignment:
+  namespace: PadicStrassmann
+  statements:
+  - source: >-
+      (1) For every prime p and every nonzero univariate restricted power
+      series a : N -> Z_[p] (a k -> 0), there exists a unique pair (N, R) with
+      R > 0, ||a N|| = R, ||a k|| <= R for k <= N, and ||a k|| < R for k > N;
+      the zero set {z in Z_[p] : sum_n a_n z^n = 0} is finite with cardinality
+      at most N; and for every N : N there exists a restricted series over
+      Z_[p] of Weierstrass degree N and Gauss norm 1 with exact zero-set
+      cardinality N. (2) For every prime p, dimension r : N, base point
+      w0 : Fin r -> Z, and subgroup Lambda <= Z^r: whenever IsFullRank Lambda
+      (d * Z^r <= Lambda for some d >= 1), every r-variable restricted series a
+      over Z_[p] (||a alpha|| -> 0 along cofinite) has all coefficients zero
+      iff it vanishes on Z_[p]^r iff it vanishes on w0 + Lambda; and IsFullRank
+      Lambda holds iff every r-variable restricted series over Z_[p] vanishing
+      on w0 + Lambda is identically zero. (3) For every odd prime p > 2,
+      dimension r : N, and multi-index j : Fin r -> N, (p - 1) v_p(j_i!) <= j_i
+      and |j| / 2 <= |j| (1 - 1 / (p - 1)) <= |j| - sum_i v_p(j_i!) in Q.
+    lean: PadicStrassmann.multivariate_strassmann_coset_classification
+    module: RegistryChallenge
+    status: proved

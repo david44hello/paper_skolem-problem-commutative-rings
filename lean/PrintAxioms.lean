@@ -1,0 +1,71 @@
+-- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
+module
+
+import SkolemSemiabelian
+import RegistrySolution
+
+#check @PadicStrassmann.multivariate_strassmann_coset_classification
+#print axioms PadicStrassmann.multivariate_strassmann_coset_classification
+
+#check @SkolemSemiabelian.neron_tate_telescoping_and_two_prime_torsion
+#print axioms SkolemSemiabelian.neron_tate_telescoping_and_two_prime_torsion
+
+#check @SkolemSemiabelian.minkowski_hadamard_relation_lattice_box
+#print axioms SkolemSemiabelian.minkowski_hadamard_relation_lattice_box
+
+#check @SkolemSemiabelian.padic_legendre_mahler_valuation_bound
+#print axioms SkolemSemiabelian.padic_legendre_mahler_valuation_bound
+
+#check @SkolemSemiabelian.multivariate_strassmann_full_rank_coset_vanishing
+#print axioms SkolemSemiabelian.multivariate_strassmann_full_rank_coset_vanishing
+
+#check @SkolemSemiabelian.parallel_certificate_soundness_and_rank_drop
+#print axioms SkolemSemiabelian.parallel_certificate_soundness_and_rank_drop
+
+#check @SkolemSemiabelian.torus_hyperplane_stabilizer_exclusion_and_translate_degeneracy
+#print axioms SkolemSemiabelian.torus_hyperplane_stabilizer_exclusion_and_translate_degeneracy
+
+#check @SkolemSemiabelian.vojta_height_algebra_and_log_ratio_bound
+#print axioms SkolemSemiabelian.vojta_height_algebra_and_log_ratio_bound
+
+#check @SkolemSemiabelian.algebraic_specialization_totient_and_nilpotent_primary_embedding
+#print axioms SkolemSemiabelian.algebraic_specialization_totient_and_nilpotent_primary_embedding
+
+#check @SkolemSemiabelian.tensor_rationality_criterion
+#print axioms SkolemSemiabelian.tensor_rationality_criterion
+
+#check @SkolemSemiabelian.thm_2b_sharpness_Z_prod_Fp_poly
+#print axioms SkolemSemiabelian.thm_2b_sharpness_Z_prod_Fp_poly
+
+#check @SkolemSemiabelian.mixed_characteristic_ring_split_injection
+#print axioms SkolemSemiabelian.mixed_characteristic_ring_split_injection
+
+#check @SkolemSemiabelian.polynomial_target_affine_recursion_dichotomy_and_ray_noncoverability
+#print axioms SkolemSemiabelian.polynomial_target_affine_recursion_dichotomy_and_ray_noncoverability
+
+#check @SkolemSemiabelian.thm_3c_norm_one_unit_counterexample_and_two_sided_bound
+#print axioms SkolemSemiabelian.thm_3c_norm_one_unit_counterexample_and_two_sided_bound
+
+#check @SkolemSemiabelian.nv_vojta_semiabelian_inputs
+#print axioms SkolemSemiabelian.nv_vojta_semiabelian_inputs
+
+#check @SkolemSemiabelian.nv_positive_char_skolem_input
+#print axioms SkolemSemiabelian.nv_positive_char_skolem_input
+
+#check @SkolemSemiabelian.thm_1A_number_field_semiabelian_mordell_lang
+#print axioms SkolemSemiabelian.thm_1A_number_field_semiabelian_mordell_lang
+
+#check @SkolemSemiabelian.thm_1_unrestricted_semiabelian_mordell_lang
+#print axioms SkolemSemiabelian.thm_1_unrestricted_semiabelian_mordell_lang
+
+#check @SkolemSemiabelian.thm_2a_skolem_mahler_lech_torsion_free
+#print axioms SkolemSemiabelian.thm_2a_skolem_mahler_lech_torsion_free
+
+#check @SkolemSemiabelian.thm_2c_all_ring_skolem_decidability
+#print axioms SkolemSemiabelian.thm_2c_all_ring_skolem_decidability
+
+#check @SkolemSemiabelian.thm_3ab_simultaneous_orbit_intersections
+#print axioms SkolemSemiabelian.thm_3ab_simultaneous_orbit_intersections
+
+#check @SkolemSemiabelian.thm_4_s_integral_points_and_s_unit_equations
+#print axioms SkolemSemiabelian.thm_4_s_integral_points_and_s_unit_equations

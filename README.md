@@ -1,22 +1,16 @@
-# The Skolem Problem Is Decidable in Every Finitely Generated Commutative Ring
+# Quantitative $p$-adic Strassmann theorem and multivariate full-rank coset classification
 
-Author: Dave Goel (ORCID: [0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))
+For restricted $p$-adic power series over `ℤ_[p]`, Lean proves the quantitative univariate Strassmann theorem (unique Weierstrass degree `N` and Gauss norm `R > 0`, finite zero set with sharp root-count bound `Set.ncard ≤ N`, and exact attainment `= N` for every `N : ℕ`), establishes the exact multivariate Strassmann vanishing and necessary-and-sufficient full-rank coset classification over `ℤ_[p]` (a subgroup `Λ ≤ ℤ^r` has full rank if and only if every restricted power series over `ℤ_[p]` vanishing on `w₀ + Λ` is identically zero), and proves the odd-prime Legendre–Mahler valuation estimate used with `c_j ∈ p^{|j|} 𝒪` in the convergence argument of [Proposition 5.1](https://doi.org/10.5281/zenodo.25179553).
 
-## Paper (`v1.04`)
+| Component | Verified result |
+|---|---|
+| Univariate Strassmann (every prime `p`) | Every nonzero restricted series `a : ℕ → ℤ_[p]` (`a k → 0`) has a unique Weierstrass degree `N : ℕ` and Gauss norm `R > 0`; its zero set `{z : ℤ_[p] \| evalRestricted1 a z = 0}` is finite with `Set.ncard ≤ N`, and for every `N : ℕ` this bound is attained exactly at `R = 1`. |
+| Multivariate full-rank cosets (every prime `p`, `r : ℕ`) | Whenever `IsFullRank Λ` (`∃ d ≥ 1, d • ℤ^r ⊆ Λ`), every restricted series `a : (Fin r → ℕ) → ℤ_[p]` (`‖a α‖ → 0` along `cofinite`) satisfies `(∀ α, a α = 0) ↔ (∀ w ∈ ℤ_[p]^r, evalRestricted a w = 0) ↔ (∀ w ∈ w₀ + Λ, evalRestricted a w = 0)`. |
+| Full-rank converse (every prime `p`, `r : ℕ`) | `IsFullRank Λ` holds if and only if every `ℤ_[p]`-restricted series vanishing on `w₀ + Λ` is identically zero. |
+| Legendre–Mahler estimate (`p > 2`, `r : ℕ`) | For every `j : Fin r → ℕ`, `(p - 1) v_p(j_i!) ≤ j_i` and `\|j\| / 2 ≤ \|j\| (1 - 1 / (p - 1)) ≤ \|j\| - ∑ i, v_p(j_i!)` in `ℚ`. |
 
-- **Standalone paper (`v1.04`, 33 pages, 3 figures, 1 summary table, first version December 13, 2026; this version December 14, 2026):**
-  - Proves that the Skolem Problem is algorithmically decidable in every finitely generated commutative unitary ring, unifying zero, positive, and mixed characteristic with arbitrary nilpotents and integer torsion.
-  - Establishes an unrestricted effective Mordell–Lang theorem for semiabelian varieties over every finitely generated field of characteristic zero, lifting from number fields to arbitrary transcendence degree without injective specializations via algebraic invariant-subvariety certificates and single-disk $p$-adic Mahler–Tate interpolation.
-  - Over every $\mathbb{Z}$-torsion-free finitely generated ring (retaining arbitrary nilpotents), computes exact semilinear zero sets of linear recurrences and algebraic-target linear orbits and proves $\mathbb{Z}$-torsion-freeness is sharp for semilinearity via $\mathbb{Z} \times \mathbb{F}_p[t]$.
-  - Over number fields, computes the sporadic-plus-translate decomposition of $S$-integral points on semiabelian varieties and all non-degenerate solutions to all-arity $S$-unit equations, and computes all simultaneous orbit intersections for arbitrary affine linear and semiabelian self-maps (deciding Ghioca–Nguyen's affine-ray question and resolving Conjecture 6.3, disproving and correcting its scalar height clause).
+[Statement](lean/RegistryChallenge.lean) · [Proof](lean/RegistrySolution.lean) · [Guide](lean/WHAT_TO_READ.md) · [How to verify](lean/README.md)
 
-  - **Preprints:** Zenodo Concept DOI [`https://doi.org/10.5281/zenodo.25179553`](https://doi.org/10.5281/zenodo.25179553) (`v1.04` record `10.5281/zenodo.25179554`); Hexagon [`https://hexagonmath.org/2612.01979`](https://hexagonmath.org/2612.01979) (`hexagon:2612.01979`).
+The sole comparison covers `PadicStrassmann.multivariate_strassmann_coset_classification` over `ℤ_[p]` coefficients. Extending coefficients from `ℤ_[p]` to the ring of integers `𝒪` of an unramified completion `L_v`, scheme-theoretic semiabelian varieties, formal group laws and Mahler-series interpolation on integral models, the effective truncated Vojta inequality, constructive resolution of singularities, positive-characteristic Skolem algorithms, Turing-machine decidability encodings, and Theorems 1–4 remain outside it. The [supporting library](lean/CLAIM_MAP.tsv) contains 21 separate declarations (13 unconditional supporting engines, 2 abstract non-vacuity consistency witnesses, and 6 abstract conditional headline derivations).
 
-## What is in this repository
-
-- `paper/Goel_skolem_commutative_rings.pdf` — frozen PDF of `v1.04` (MD5 `26e7d44a7c11b416dcf03b0dd3224ace`, SHA-256 `c5fa50a6a568da65867f6f23e206bb91313baa64b8041de742f6823ca95ba418`).
-- `tex/goel_skolem_semiabelian_ml_v1.04.tex` — standalone public LaTeX source (MD5 `c8f4c742813867ce479e119965540bb5`, compiles cleanly with `pdflatex` with all figures inlined).
-
-## Rights
-
-All rights reserved.
+Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
