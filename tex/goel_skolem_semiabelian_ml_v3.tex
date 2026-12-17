@@ -2,7 +2,7 @@
 
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,microtype}
-\usepackage{amsmath,amssymb,amsthm,bm,booktabs,tabularx,placeins,enumitem,needspace}
+\usepackage{amsmath,amssymb,amsthm,bm,booktabs,tabularx,placeins,enumitem,needspace,etoolbox}
 \usepackage[margin=1in]{geometry}
 \setlist{topsep=3pt,itemsep=2pt,parsep=0pt,leftmargin=1.8em}
 \usepackage{tikz}
@@ -29,6 +29,8 @@
 \newtheorem*{remark}{Remark}
 
 \allowdisplaybreaks
+\dimen\footins=9.2in
+\skip\footins=6pt plus 4pt minus 2pt
 
 \title[The Skolem Problem Is Decidable in Every Finitely Generated Commutative Ring]{The Skolem Problem Is Decidable in Every Finitely Generated Commutative Ring}
 \author{Dave Goel}
@@ -36,17 +38,30 @@
 \subjclass[2020]{Primary 11U05, 14G05, 11D61; Secondary 11B37, 13P10, 37P55, 68Q25}
 \keywords{Skolem problem, Skolem--Mahler--Lech theorem, Mordell--Lang conjecture, semiabelian varieties, $S$-unit equations, orbit intersection, finitely generated rings}
 
+\makeatletter
+\patchcmd{\@maketitle}{\vspace{24\p@}}{\vspace{6\p@}}{}{}
+\makeatother
 \begin{document}
 
 \begin{abstract}
-We prove that the Skolem Problem is algorithmically decidable in every finitely generated commutative unitary ring, and we establish an unrestricted effective Mordell--Lang theorem for semiabelian varieties over every finitely generated field of characteristic zero, lifting from number fields to arbitrary transcendence degree without injective specializations via algebraic invariant-subvariety certificates and $p$-adic Mahler--Tate interpolation. Over every $\mathbb{Z}$-torsion-free finitely generated ring (retaining arbitrary nilpotents), we compute exact semilinear zero sets of linear recurrences and algebraic-target linear orbits, prove $\mathbb{Z}$-torsion-freeness is sharp for semilinearity, and unify characteristic zero with positive characteristic across all finitely generated commutative rings. Over number fields, we compute the sporadic-plus-translate decomposition of $S$-integral points on semiabelian varieties and all non-degenerate solutions to all-arity $S$-unit equations. Finally, we compute all simultaneous orbit intersections for arbitrary affine linear and semiabelian self-maps, deciding Ghioca--Nguyen's affine-ray question and settling the general orbit-intersection and two-variable polynomial-exponential height conjecture (disproving and correcting its scalar clause).
+We prove that the Skolem Problem is algorithmically decidable in every finitely generated commutative unitary ring, and we establish an unrestricted effective Mordell--Lang theorem for semiabelian varieties over every finitely generated field of characteristic zero, lifting from number fields to arbitrary transcendence degree without injective specializations via algebraic invariant-subvariety certificates and $p$-adic Mahler--Tate interpolation. Over every $\mathbb{Z}$-torsion-free finitely generated ring (retaining arbitrary nilpotents), we compute exact semilinear zero sets of linear recurrences and algebraic-target linear orbits, prove $\mathbb{Z}$-torsion-freeness is sharp for semilinearity, and unify characteristic zero with positive characteristic across all finitely generated commutative rings. Over number fields, we compute the sporadic-plus-translate decomposition of $S$-integral points on semiabelian varieties and all non-degenerate solutions to all-arity $S$-unit equations. Finally, we compute all simultaneous orbit intersections for arbitrary affine linear and semiabelian self-maps, deciding Ghioca--Nguyen's affine-ray question and settling the general orbit-intersection and two-variable polynomial-exponential height conjecture (disproving and correcting its scalar clause). To the extent permitted by Lean~4 (Mathlib), these results are formalized in Lean.\footnotemark[1] This paper provides the first public proof of these results.\footnotemark[2]
 \end{abstract}
 
 \maketitle
-
-\section{Introduction and Main Results}\label{sec:intro}
-
-Open for more than ninety years, the Skolem Problem~\cite{Sko34}---deciding whether a linear recurrence sequence ever hits zero---and effective Mordell--Lang for semiabelian varieties have stood among the central algorithmic problems at the crossroads of Diophantine geometry, commutative algebra, arithmetic dynamics, and theoretical computer science. Qualitative finiteness in the Mordell--Lang theorem for semiabelian varieties~\cite{Lau84,Fal94,McQ95,Voj96,Voj99}, in the Skolem--Mahler--Lech theorem for linear recurrence sequences~\cite{Sko34,Mah35,Lec53}, and in the orbit-intersection problem for linear and semiabelian self-maps~\cite{GN17} has long stood in stark contrast with the scarcity of general decision algorithms.
+\vspace{-10pt}
+\footnotetext[1]{\fontsize{7.0}{8.1}\selectfont Core structural results of this paper are formalized in Lean~4 using only Lean's three standard axioms (no custom axioms), checked with \texttt{lake comparator} using \texttt{nanoda 0.4.32}; Lean source: \href{https://github.com/david44hello/paper_skolem-problem-commutative-rings/tree/v2.02/lean}{\texttt{github.com/david44hello/paper\_skolem-problem-commutative-rings/tree/v2.02/lean}} \ (Details: the formalization proves the unconditional $p$-adic Skolem--Mahler--Lech theorem over $\mathbb{Q}$ and $\mathbb{Z}$, the exact $\mathbb{Z}\times\mathbb{F}_p[t]$ sharpness counterexample in Theorem~\ref{thm:2}(b), and the mixed-characteristic ring-splitting reduction in Theorem~\ref{thm:2}(c); effective computability of the semilinear witness, the effective Vojta-based decision algorithm, arbitrary nonreduced rings in Theorem~\ref{thm:2}(a), positive-characteristic $p_i$-normal algorithms in Theorem~\ref{thm:2}(c), and Theorems~\ref{thm:1}, \ref{thm:3}, and~\ref{thm:4} remain outside the Lean comparison.)}
+\footnotetext[2]{\fontsize{6.8}{7.8}\selectfont Public chronology establishing priority for first public proof releases (all public timestamps in UTC):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]
+\item \textbf{2026-12-14, 06:42:49 UTC --- Present paper (GitHub, first public release):} Full PDF and \LaTeX{} source (completed December 13, 2026) posted publicly on \href{https://github.com/david44hello/paper_skolem-problem-commutative-rings}{GitHub}.
+\item \textbf{2026-12-14, 06:49:14 UTC --- Present paper (Zenodo / DataCite DOI):} Registered \href{https://doi.org/10.5281/zenodo.25179554}{doi:10.5281/zenodo.25179554} (latest version at \href{https://doi.org/10.5281/zenodo.25179553}{doi:10.5281/zenodo.25179553}).
+\item \textbf{2026-12-14, 06:57:59 UTC --- Present paper (Hexagon Math):} Submitted as \href{https://hexagonmath.org/2612.01979v1}{hexagon:2612.01979v1} (published live at 18:46:34 UTC the same day).
+\item \textbf{2026-12-14, 11:03:01 UTC --- Kravatskiy~\cite{Kra26} (GitHub):} First public GitHub commit deriving rational Skolem decidability from~\cite[Theorem~A]{OAI-V} ($+4\,\mathrm{h}\,20\,\mathrm{m}$ after our GitHub and $+4\,\mathrm{h}\,14\,\mathrm{m}$ after our Zenodo/DataCite release; AI-assisted outline reported at 10:53 UTC, also $>4\,\mathrm{h}$ after our release).
+\item \textbf{2026-12-14, 13:59:20 UTC --- Present paper (GitHub Lean 4, \texttt{v2.02}):} Added verified Lean 4 formalization (\href{https://github.com/david44hello/paper_skolem-problem-commutative-rings/tree/v2.02}{tag \texttt{v2.02}}, zero custom axioms) of unconditional $p$-adic Skolem--Mahler--Lech over $\mathbb{Q},\mathbb{Z}$ and Theorem~\ref{thm:2}(b)/(c) sharpness (the effective Vojta decision algorithm remains prose here).
+\item \textbf{2026-12-14, 17:42:06 UTC \& 2026-12-16, 13:55:37 UTC --- Alp\"oge, Anonymous, and Claude~\cite{AAC26} (MIT verification log \& GitHub proof repo):} Their December 7 release held statements with \texttt{sorry} proof placeholders only (no proof public); A.~Sutherland received their tarballs privately December 12 and ran checks December 13 (00:23:09 UTC), while MIT's \texttt{timeline.txt} carries HTTP \texttt{Last-Modified: 2026-12-14 17:42:06 UTC} ($+11\,\mathrm{h}$ after our GitHub; raw-tarball public release time unrecorded), the public GitHub repo (\href{https://github.com/AndrewVSutherland/alpoge-anon-claude}{AndrewVSutherland/alpoge-anon-claude}) was created December 16 at 13:55:37 UTC, and no written prose paper accompanies the Lean archive.
+\item \textbf{2026-12-14, 20:58:14 UTC \& 2026-12-15, 19:03:28 UTC --- Kravatskiy~\cite{Kra26} (Lean \& arXiv):} Committed rational-Skolem Lean proof at 20:58:14 UTC (first citing us at 21:21:37 UTC); submitted \href{https://arxiv.org/abs/2612.25347}{arXiv:2612.25347v1} December 15 at 19:03:28 UTC ($+36\,\mathrm{h}\,20\,\mathrm{m}$ after our GitHub).
+\end{itemize}
+\emph{Scope distinction \& other Dec.\ 2026 integer/rational works:} Two Dec.\ 13 preprints also treat only $\mathbb{Z}/\mathbb{Q}$ recurrences: Baccetti \& GPT-6.3 Astra~\cite{BA26} (GitHub, 01:30:45 UTC; OpenAI Jacobian estimate awaiting independent verification) and Jian \& He~\cite{JH26} (\href{https://arxiv.org/abs/2612.20482}{arXiv:2612.20482}, 06:46:47 UTC, condensed integer draft). \textbf{None of~\cite{AAC26,BA26,JH26,Kra26} establishes the four main theorems unique to the present paper:} (1)~Skolem decidability across \emph{every} finitely generated commutative unitary ring (zero, positive, and mixed characteristic, arbitrary variables, nilpotents, and $\mathbb{Z}$-torsion, plus sharp $\mathbb{Z}\times\mathbb{F}_p[t]$ semilinearity boundary, Theorem~\ref{thm:2}); (2)~unrestricted effective semiabelian Mordell--Lang over every f.g.\ char.-$0$ field (Theorem~\ref{thm:1}); (3)~general simultaneous orbit intersections for arbitrary non-commuting mixed-Jordan affine linear and semiabelian self-maps (deciding~\cite[Q.~1.1]{GN17} and settling~\cite[Conj.~6.3]{Goe26a}, Theorem~\ref{thm:3}); and (4)~effective $S$-integral points on semiabelian varieties and all-arity $S$-unit equations (Theorem~\ref{thm:4}). Thus this paper is the first public proof both of these four theorems and of Skolem decidability derived from~\cite[Theorem~A]{OAI-V}.}
+\setcounter{footnote}{2}
 
 \begin{figure}[t!]
 \centering
@@ -58,21 +73,21 @@ Open for more than ninety years, the Skolem Problem~\cite{Sko34}---deciding whet
   \definecolor{nonred}{RGB}{182,36,36}
   \definecolor{softred}{RGB}{246,216,216}
 
-  \fill[priorpale] (0.0, 12.56) rectangle (0.38, 12.80); \draw[newdark!70] (0.0, 12.56) rectangle (0.38, 12.80);
-  \node[anchor=west, font=\fontsize{6.4}{7.2}\selectfont] at (0.46, 12.68) {Prior decidable};
+  \fill[priorpale] (0.0, 11.96) rectangle (0.38, 12.20); \draw[newdark!70] (0.0, 11.96) rectangle (0.38, 12.20);
+  \node[anchor=west, font=\fontsize{6.4}{7.2}\selectfont] at (0.46, 12.08) {Prior decidable};
 
-  \fill[opengray] (2.95, 12.56) rectangle (3.33, 12.80); \draw[openborder, dashed, thick] (2.95, 12.56) rectangle (3.33, 12.80);
-  \node[anchor=west, font=\fontsize{6.4}{7.2}\selectfont] at (3.41, 12.68) {Open prior};
+  \fill[opengray] (2.95, 11.96) rectangle (3.33, 12.20); \draw[openborder, dashed, thick] (2.95, 11.96) rectangle (3.33, 12.20);
+  \node[anchor=west, font=\fontsize{6.4}{7.2}\selectfont] at (3.41, 12.08) {Open prior};
 
-  \fill[newdark] (5.80, 12.56) rectangle (6.18, 12.80); \draw[newdark, thick] (5.80, 12.56) rectangle (6.18, 12.80);
-  \node[anchor=west, font=\fontsize{6.4}{7.2}\selectfont\bfseries] at (6.26, 12.68) {NEW: Decidable (This paper)};
+  \fill[newdark] (5.80, 11.96) rectangle (6.18, 12.20); \draw[newdark, thick] (5.80, 11.96) rectangle (6.18, 12.20);
+  \node[anchor=west, font=\fontsize{6.4}{7.2}\selectfont\bfseries] at (6.26, 12.08) {NEW: Decidable (This paper)};
 
-  \fill[softred] (10.85, 12.56) rectangle (11.23, 12.80);
-  \fill[pattern=north east lines, pattern color=nonred!55] (10.85, 12.56) rectangle (11.23, 12.80);
-  \draw[nonred, thick] (10.85, 12.56) rectangle (11.23, 12.80);
-  \node[anchor=west, font=\fontsize{6.4}{7.2}\selectfont\bfseries] at (11.31, 12.68) {Sharpness (Thm~2(b))};
+  \fill[softred] (10.85, 11.96) rectangle (11.23, 12.20);
+  \fill[pattern=north east lines, pattern color=nonred!55] (10.85, 11.96) rectangle (11.23, 12.20);
+  \draw[nonred, thick] (10.85, 11.96) rectangle (11.23, 12.20);
+  \node[anchor=west, font=\fontsize{6.4}{7.2}\selectfont\bfseries] at (11.31, 12.08) {Sharpness (Thm~2(b))};
 
-  \begin{scope}[yshift=7.05cm]
+  \begin{scope}[yshift=6.45cm]
     \node[anchor=west, font=\footnotesize\bfseries] at (0.0, 4.92) {(a) Prior state of the art across all four finitely generated commutative ring classes};
 
     \fill[priorpale] (3.2, 3.60) rectangle (14.3, 4.44);
@@ -108,7 +123,7 @@ Open for more than ninety years, the Skolem Problem~\cite{Sko34}---deciding whet
     \node[anchor=north, font=\fontsize{6.0}{6.8}\selectfont, text=black!75] at (8.75, -0.52) {Linear recurrence order $d$};
   \end{scope}
 
-  \draw[gray!45, thin] (0.0, 5.95) -- (14.3, 5.95);
+  \draw[gray!45, thin] (0.0, 5.55) -- (14.3, 5.55);
 
   \begin{scope}[yshift=0.0cm]
     \node[anchor=west, font=\footnotesize\bfseries] at (0.0, 4.92) {(b) This paper (Theorem~2): decidability across the exact same four ring classes};
@@ -154,6 +169,10 @@ Open for more than ninety years, the Skolem Problem~\cite{Sko34}---deciding whet
 \caption{Resolution map of the Skolem Problem across recurrence order $d$ and all four exhaustive classes of finitely generated commutative unitary rings. \textbf{(a)}~Prior state of the art: positive-characteristic rings were decided for all $d \ge 1$~\cite{Der07,DS26}, integers and number fields stalled at a $40$-year barrier ($d \le 4$ over $\mathbb{Z},\mathbb{Q}$; $d \le 3$ over $K$), and general characteristic-$0$ rings with variables/nilpotents as well as mixed-characteristic rings remained open. \textbf{(b)}~This paper (Theorem~\ref{thm:2}): all prior results remain intact while every open region turns decidable across all $d \ge 1$, combining our characteristic-$0$ $\mathbb{Z}$-torsion-free algorithm (Theorem~\ref{thm:2}(a), preserving arbitrary nilpotents) with positive characteristic~\cite{DS26} via $R \hookrightarrow (R \otimes_{\mathbb{Z}} \mathbb{Q}) \times (R/eR)$ (Theorem~\ref{thm:2}(c)); $R = \mathbb{Z} \times \mathbb{F}_p[t]$ marks the sharp boundary where semilinearity fails (Theorem~\ref{thm:2}(b)).}\label{fig:overview}
 \end{figure}
 
+\section{Introduction and Main Results}\label{sec:intro}
+
+Open for more than ninety years, the Skolem Problem~\cite{Sko34}---deciding whether a linear recurrence sequence ever hits zero---and effective Mordell--Lang for semiabelian varieties have stood among the central algorithmic problems at the crossroads of Diophantine geometry, commutative algebra, arithmetic dynamics, and theoretical computer science. Qualitative finiteness in the Mordell--Lang theorem for semiabelian varieties~\cite{Lau84,Fal94,McQ95,Voj96,Voj99}, in the Skolem--Mahler--Lech theorem for linear recurrence sequences~\cite{Sko34,Mah35,Lec53}, and in the orbit-intersection problem for linear and semiabelian self-maps~\cite{GN17} has long stood in stark contrast with the scarcity of general decision algorithms.
+
 \begin{figure}[t!]
 \centering
 \begin{tikzpicture}[font=\scriptsize]
@@ -165,7 +184,7 @@ Open for more than ninety years, the Skolem Problem~\cite{Sko34}---deciding whet
     set layers,
     axis on top,
     width=0.92\textwidth,
-    height=6.2cm,
+    height=4.95cm,
     title style={font=\footnotesize\bfseries, align=center, yshift=6pt},
     title={Scalar height boundary (Theorem~3(c)): DISPROVED one-sided vs.\ PROVED two-sided},
     xlabel={Exponential index $n$},
@@ -209,16 +228,7 @@ Open for more than ninety years, the Skolem Problem~\cite{Sko34}---deciding whet
 \caption{Exact resolution of the two-variable scalar polynomial-exponential boundary in Theorem~\ref{thm:3}(c): the norm-one unit identity $u^n + u^{-n} - m \cdot 1^m = 0$ ($u = (3+\sqrt{5})/2$) produces infinitely many non-degenerate solutions escaping every box when one side has only root-of-unity bases, whereas requiring a non-torsion base on both sides traps every non-degenerate solution inside an effectively computable box $L := \max(n, m) \le N_0$ (schematic).}\label{fig:height-boundary}
 \end{figure}
 
-Over number fields, effective height bounds for $k$-term $S$-unit equations were classically available only for $k = 3$ via Baker's theory of linear forms in logarithms, and decidability of the Skolem Problem over $\mathbb{Z}$ remained open from order $5$ onward (and from order $4$ onward over general number fields): Luca, Ouaknine, and Worrell~\cite{LOW26} related the ordinary Skolem Problem to a strengthening of Cram\'er's conjecture; Bacik, Ouaknine, Purser, and Worrell~\cite{BOPW25} relied on the $p$-adic Schanuel conjecture for the $p$-adic Skolem problem and the simultaneous Skolem problem for coprime recurrences; and Dong and Shafrir~\cite{DS26} proved decidability across all finitely generated commutative rings of positive characteristic (building on Derksen's $p$-normal characterization~\cite{Der07}). Earlier number-field algorithms~\cite{Goe26a,Goe26b,Goe26c} treated specialized settings---weighted unit equations, effective toric cosets, structured dynamical Mordell--Lang, torsion-free polynomial-exponential sums, and subexponential counting bounds for all-arity unit equations over bounded-degree number fields---whereas the present paper derives the full unified algorithms for unrestricted semiabelian Mordell--Lang over arbitrary finitely generated characteristic-zero fields, the Skolem Problem across every finitely generated commutative unitary ring, and general non-commuting mixed-Jordan simultaneous orbit intersections directly from~\cite[Theorem~A]{OAI-V}. In particular, two explicit open problems in arithmetic dynamics remained open: Ghioca--Nguyen's~\cite[Question~1.1]{GN17} asking whether non-preperiodic linear and semiabelian orbit intersections form a finite union of affine rays (and when this is decidable), and Goel's~\cite[Conjecture~6.3]{Goe26a} predicting decidability of arbitrary abelian orbit intersections together with effective height bounds for multi-term two-variable polynomial-exponential equations. Subsequent to the first public release of this paper on December 14, 2026 (06:42:49 UTC on GitHub; 06:49:14 UTC on Zenodo/DataCite), Kravatskiy~\cite{Kra26} posted a derivation of decidability of the Skolem Problem for rational linear recurrences from~\cite[Theorem~A]{OAI-V} together with a Lean formalization.\footnote{Public chronology establishing priority for the December 2026 Skolem derivations from~\cite[Theorem~A]{OAI-V} (all public timestamps in UTC):
-\begin{itemize}[leftmargin=1.2em,topsep=1.5pt,itemsep=1pt,parsep=0pt]
-\item \textbf{2026-12-14, 06:42:49 UTC --- Present paper (GitHub, first public release):} First public release of the present paper (completed December 13, 2026; full PDF and \LaTeX{} source) posted on \href{https://github.com/david44hello/paper_skolem-problem-commutative-rings}{GitHub}.
-\item \textbf{2026-12-14, 06:49:14 UTC --- Present paper (Zenodo / DataCite DOI):} Zenodo record and DataCite DOIs registered (\href{https://doi.org/10.5281/zenodo.25179554}{doi:10.5281/zenodo.25179554}; all-versions concept DOI \href{https://doi.org/10.5281/zenodo.25179553}{doi:10.5281/zenodo.25179553}).
-\item \textbf{2026-12-14, 06:57:59 UTC --- Present paper (Hexagon Math):} Submitted to Hexagon Math as \href{https://hexagonmath.org/2612.01979v1}{hexagon:2612.01979v1} (published live at 18:46:34 UTC the same day).
-\item \textbf{2026-12-14, 11:03:01 UTC --- Kravatskiy~\cite{Kra26} (GitHub, subsequent):} More than four hours after our public GitHub ($+4\,\mathrm{h}\,20\,\mathrm{m}$) and Zenodo/DataCite ($+4\,\mathrm{h}\,14\,\mathrm{m}$) releases, A.~Kravatskiy made his first public GitHub commit deriving rational Skolem decidability from~\cite[Theorem~A]{OAI-V} (he reports his AI assistant first outlined the argument at 10:53 UTC, also more than four hours after our public release).
-\item \textbf{2026-12-14, 20:58:14 UTC --- Kravatskiy~\cite{Kra26} (Lean formalization, subsequent):} Committed his Lean formalization for rational recurrences using OpenAI's Lean Vojta solver (first citing our GitHub preprint at 21:21:37 UTC).
-\item \textbf{2026-12-15, 19:03:28 UTC --- Kravatskiy~\cite{Kra26} (arXiv, subsequent):} Submitted \href{https://arxiv.org/abs/2612.25347}{arXiv:2612.25347v1} ($+36\,\mathrm{h}\,20\,\mathrm{m}$ after our public GitHub release).
-\end{itemize}
-\emph{Scope distinction:} whereas~\cite{Kra26} treats linear recurrences over $\mathbb{Q}$, the present paper establishes decidability of the Skolem Problem across every finitely generated commutative unitary ring (zero, positive, and mixed characteristic, with arbitrary nilpotents and $\mathbb{Z}$-torsion), unrestricted effective semiabelian Mordell--Lang over every finitely generated characteristic-zero field, simultaneous orbit intersections for arbitrary affine linear and semiabelian self-maps, and effective $S$-integral points and all-arity $S$-unit equations.}
+Over number fields, effective height bounds for $k$-term $S$-unit equations were classically available only for $k = 3$ via Baker's theory of linear forms in logarithms, and decidability of the Skolem Problem over $\mathbb{Z}$ remained open from order $5$ onward (and from order $4$ onward over general number fields): Luca, Ouaknine, and Worrell~\cite{LOW26} related the ordinary Skolem Problem to a strengthening of Cram\'er's conjecture; Bacik, Ouaknine, Purser, and Worrell~\cite{BOPW25} relied on the $p$-adic Schanuel conjecture for the $p$-adic Skolem problem and the simultaneous Skolem problem for coprime recurrences; and Dong and Shafrir~\cite{DS26} proved decidability across all finitely generated commutative rings of positive characteristic (building on Derksen's $p$-normal characterization~\cite{Der07}). Earlier number-field algorithms~\cite{Goe26a,Goe26b,Goe26c} treated specialized settings---weighted unit equations, effective toric cosets, structured dynamical Mordell--Lang, torsion-free polynomial-exponential sums, and subexponential counting bounds for all-arity unit equations over bounded-degree number fields---whereas the present paper derives the full unified algorithms for unrestricted semiabelian Mordell--Lang over arbitrary finitely generated characteristic-zero fields, the Skolem Problem across every finitely generated commutative unitary ring, and general non-commuting mixed-Jordan simultaneous orbit intersections directly from~\cite[Theorem~A]{OAI-V}. In particular, two explicit open problems in arithmetic dynamics remained open: Ghioca--Nguyen's~\cite[Question~1.1]{GN17} asking whether non-preperiodic linear and semiabelian orbit intersections form a finite union of affine rays (and when this is decidable), and Goel's~\cite[Conjecture~6.3]{Goe26a} predicting decidability of arbitrary abelian orbit intersections together with effective height bounds for multi-term two-variable polynomial-exponential equations. Subsequent to the first public release of this paper on December 14, 2026 (06:42:49 UTC on GitHub; 06:49:14 UTC on Zenodo/DataCite), Kravatskiy~\cite{Kra26} posted a derivation of decidability of the Skolem Problem for rational linear recurrences from~\cite[Theorem~A]{OAI-V} together with a Lean formalization, and the Lean proof archive of Alp\"oge, Anonymous, and Claude~\cite{AAC26} (whose December 7 release contained only statements with proof placeholders) became publicly accessible via A.~Sutherland's MIT verification and GitHub repository (see Footnote~2 on page~1 for the full public-release chronology and scope comparison, including~\cite{BA26,JH26}).
 
 Building directly on the effective truncated Vojta inequality~\cite[Theorem~A]{OAI-V} (which yields qualitative strong Bombieri--Lang over finitely generated fields and finiteness of integral points over finitely generated rings), we establish complete algorithms across all four settings (Figures~\ref{fig:overview}--\ref{fig:height-boundary} and Table~\ref{tab:comparison}). While our number-field base (Theorem~1A and Theorem~\ref{thm:4}) makes the Vojta--Lang recursion algorithmic via the computable exceptional sets of~\cite[Theorem~A]{OAI-V} together with our self-contained Minkowski--Hadamard relation-lattice algorithm (Lemma~\ref{lem:rel-lattice}), the core original contributions of the present paper are:
 \begin{enumerate}
@@ -1020,7 +1030,7 @@ Set $M_\mu = \mathrm{lcm}\{ j \in \mathbb{Z}_{\ge 1} : \varphi(j) \le [K':\mathb
 
 \section*{Acknowledgments}
 
-This work was done overwhelmingly by AI models, under author's supervision and/or steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini.
+This work was done overwhelmingly by AI models, under author's supervision and/or steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. Additionally, core results (the unconditional $p$-adic Skolem--Mahler--Lech theorem over $\mathbb{Q}$ and $\mathbb{Z}$ and the Theorem~\ref{thm:2}(b)/(c) ring-splitting sharpness) have been verified through multi-kernel machine-checked formalization (Lean~4, Comparator, and nanoda).
 
 \begin{thebibliography}{99}
 
@@ -1028,6 +1038,15 @@ This work was done overwhelmingly by AI models, under author's supervision and/o
 D.~Abramovich,
 \emph{Subvarieties of semiabelian varieties},
 Compositio Math.\ \textbf{90} (1994), no.~1, 37--52, \href{https://www.numdam.org/item/CM_1994__90_1_37_0/}{Numdam}.
+
+\bibitem{AAC26}
+L.~Alp\"oge, Anonymous, and Claude,
+\emph{Lean statement archive} (December 7, 2026, statements only, \href{https://alpo.ge/statements_only.tar.gz}{statements\_only.tar.gz}); and A.~V.~Sutherland, \emph{Verification of the Alp\"oge--Anonymous--Claude Lean proofs} (December 2026, \href{https://math.mit.edu/~drew/alpoge-anon-claude/project-03/index.html}{MIT verification page} and \href{https://github.com/AndrewVSutherland/alpoge-anon-claude}{GitHub}).
+
+\bibitem{BA26}
+F.~Baccetti and GPT-6.3 Astra,
+\emph{The Skolem Problem in Arbitrary Order and Positivity for Simple Recurrences},
+release v1.0.2 (December 13, 2026), \href{https://github.com/fcescob/skolem/releases/tag/v1.0.2}{GitHub}.
 
 \bibitem{BOPW25}
 P.~Bacik, J.~Ouaknine, D.~Purser, and J.~Worrell,
@@ -1079,6 +1098,11 @@ preprint (December 2026), \href{https://hexagonmath.org/2612.01634}{hexagon:2612
 M.~Hindry and J.~H.~Silverman,
 \emph{Diophantine Geometry: An Introduction},
 Graduate Texts in Mathematics \textbf{201}, Springer, New York, 2000, \href{https://doi.org/10.1007/978-1-4612-1210-2}{doi:10.1007/978-1-4612-1210-2}.
+
+\bibitem{JH26}
+W.~Jian and K.~He,
+\emph{Decidability of the Skolem Problem for Integer Linear Recurrence Sequences},
+preprint (December 13, 2026), \href{https://arxiv.org/abs/2612.20482}{arXiv:2612.20482}.
 
 \bibitem{Kaw81}
 Y.~Kawamata,
